@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matrix Love · Nivel Final 💖</title>
+  <title>Matrix Love 💖</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<audio id="bgMusic" src="assets/musica/love.mp3" loop></audio>
+<audio id="bgMusic" src="Stupid Love Story(MP3_160K).mp3" loop></audio>
 <button id="musicBtn">🔊</button>
 
 <!-- INTRO -->
@@ -16,30 +16,32 @@
   <div id="typing"></div>
   <div id="riddleSection">
     <p>🔐 Resuelve el acertijo:</p>
-    <p>“Me puedes ver sin estar presente, te toco el alma y no soy gente. ¿Qué soy?”</p>
+    <p>
+      No se ve, pero se siente.<br>
+      Cuando es real, nunca se va.<br>
+      ¿Qué es?
+    </p>
     <input id="riddleInput" placeholder="Respuesta">
-    <button id="sendRiddle">ENVIAR</button>
+    <button id="sendRiddle">ENTRAR</button>
     <div id="errorMsg"></div>
   </div>
 </div>
 
-<!-- MAIN -->
+<!-- CONTENIDO -->
 <div id="mainContent">
-  <button id="secretButton">💌 Carta Secreta</button>
+
+  <button id="secretButton">💌 Abrir Carta</button>
 
   <div id="riddleModal" class="modal">
     <div class="letter-box">
-      <p>“No soy papel, pero te escribo…”</p>
+      <p>
+        Late cuando te pienso,<br>
+        y solo pertenece a una persona.<br>
+        ¿Qué es?
+      </p>
       <input id="letterAnswer" placeholder="Respuesta">
       <button id="unlockLetter">Abrir</button>
       <div id="riddleError"></div>
-    </div>
-  </div>
-
-  <div id="countdownModal" class="modal">
-    <div class="letter-box">
-      <h2 id="countdown">3</h2>
-      <p>Prepárate…</p>
     </div>
   </div>
 
@@ -51,17 +53,14 @@
     </div>
   </div>
 
-  <img src="assets/gatos/gatito1.gif" class="cat left">
-  <img src="assets/gatos/gatito2.gif" class="cat right">
+  <!-- GATOS -->
+  <img src="Cat Love GIF by @gallegoseba.gif" class="cat left">
+  <img src="art cat GIF by Aron Shay.gif" class="cat right">
 
+  <!-- CANVAS -->
   <canvas id="matrixCanvas"></canvas>
   <canvas id="fxCanvas"></canvas>
 
-  <!-- QR para compartir -->
-  <div id="qrBox">
-    <img id="qrImg" alt="QR">
-    <p>Escanéame 💖</p>
-  </div>
 </div>
 
 <script src="script.js"></script>

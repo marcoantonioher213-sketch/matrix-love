@@ -1,115 +1,182 @@
-/************ CONFIG ************/
-const NAME = "Valita 💖"; // ← CAMBIA SOLO AQUÍ
-const PAGE_URL = location.href; // QR apunta a esta página
-/********************************/
+/******** CONFIG ********/
+const NAME = "Mari 💖";
+/************************/
 
-// Música
 const music = bgMusic;
-musicBtn.onclick=()=>{music.paused?(music.play(),musicBtn.textContent="🔊"):(music.pause(),musicBtn.textContent="🔇")};
-
-// Intro typing
-const msgs=["[█] Conectando corazones...","[█] Descifrando amor...","[█] Sistema protegido."];
-let ti=0;
-(function type(){ if(ti<msgs.length){typing.append(Object.assign(document.createElement("p"),{textContent:msgs[ti++]}));setTimeout(type,900)} else riddleSection.style.display="block"})();
-
-// Acertijos
-sendRiddle.onclick=()=>{
-  if(riddleInput.value.trim().toLowerCase()==="amor"){
-    introScreen.style.display="none"; mainContent.style.display="block";
-    startMatrix(); buildQR();
-  } else errorMsg.textContent="❌ Incorrecto";
+musicBtn.onclick = () => {
+  if (music.paused) {
+    music.play();
+    musicBtn.textContent = "🔊";
+  } else {
+    music.pause();
+    musicBtn.textContent = "🔇";
+  }
 };
 
-secretButton.onclick=()=>riddleModal.style.display="flex";
-unlockLetter.onclick=()=>{
-  if(letterAnswer.value.trim().toLowerCase()==="carta"){
-    riddleModal.style.display="none";
-    countdownAndOpen();
-  } else riddleError.textContent="❌ Incorrecto";
+/* INTRO TEXTO */
+const msgs = [
+  "[█] Conectando corazones...",
+  "[█] Acceso emocional...",
+  "[█] Sistema protegido."
+];
+let i = 0;
+
+(function typeIntro(){
+  if (i < msgs.length) {
+    const p = document.createElement("p");
+    p.textContent = msgs[i++];
+    typing.appendChild(p);
+    setTimeout(typeIntro, 900);
+  } else {
+    riddleSection.style.display = "block";
+  }
+})();
+
+/* ACERTIJO 1 */
+sendRiddle.onclick = () => {
+  if (riddleInput.value.trim().toLowerCase() === "amor") {
+    introScreen.style.display = "none";
+    mainContent.style.display = "block";
+    startMatrix();
+  } else {
+    errorMsg.textContent = "❌ Intenta otra vez";
+  }
 };
 
-// Cuenta regresiva + apertura
-function countdownAndOpen(){
-  countdownModal.style.display="flex";
-  let c=3; countdown.textContent=c;
-  const t=setInterval(()=>{
-    c--; countdown.textContent=c;
-    if(c===0){ clearInterval(t);
-      countdownModal.style.display="none";
-      openLetter();
-    }
-  },700);
-}
+/* ACERTIJO CARTA */
+secretButton.onclick = () => riddleModal.style.display = "flex";
 
-function openLetter(){
-  letterModal.style.display="flex";
-  titleName.textContent=`💌 Para ${NAME}`;
-  music.play();
-  startHearts(); typeLetter(); fireworks();
-}
+unlockLetter.onclick = () => {
+  const v = letterAnswer.value.toLowerCase();
+  if (v === "corazon" || v === "corazón") {
+    riddleModal.style.display = "none";
+    letterModal.style.display = "flex";
+    titleName.textContent = `💌 Para ${NAME}`;
+    music.play();
+    typeLetter();
+  } else {
+    riddleError.textContent = "❌ Incorrecto";
+  }
+};
 
-closeLetter.onclick=()=>letterModal.style.display="none";
+closeLetter.onclick = () => letterModal.style.display = "none";
 
-// Carta tipeada
+/* CARTA */
 const LETTER = `
-Mi amor:
+Mari:
 
-Desde que llegaste, todo cambió.
-Tu risa ilumina mis días
-y tu cariño es mi lugar seguro.
+No sé cuándo empezó exactamente,
+pero desde que llegaste algo en mí cambió.
 
-Siempre tú.
+Me gusta cómo eres, cómo piensas
+y cómo sin darte cuenta haces que mis días
+se sientan más tranquilos.
+
+No te escribo esto para impresionarte,
+te lo escribo porque lo siento.
+Porque cuando algo es real,
+merece ser dicho.
+
+Si alguna vez dudas,
+recuerda que hay alguien que piensa en ti,
+que te cuida incluso en la distancia
+y que sonríe solo con imaginarte.
+
+Con todo mi corazón,
 Marco 💖
 `;
-function typeLetter(){
-  let i=0; typedLetter.textContent="";
-  const t=setInterval(()=>{typedLetter.textContent+=LETTER[i++]||""; if(i>LETTER.length)clearInterval(t)},45);
+
+function getTimeMessage() {
+  const h = new Date().getHours();
+  if (h < 12) return "\n\nBuenos días, Mari ☀️\nTe amo 💖";
+  if (h < 19) return "\n\nEspero que tu día vaya bonito 💕\nTe amo 💖";
+  return "\n\nAntes de dormir…\nTe amo 💖";
 }
 
-// Corazones
-function startHearts(){
-  setInterval(()=>{
-    const h=document.createElement("div");
-    h.className="heart"; h.textContent="💖";
-    h.style.left=Math.random()*100+"vw";
-    document.body.appendChild(h);
-    setTimeout(()=>h.remove(),4000);
-  },350);
+function typeLetter() {
+  let i = 0;
+  typedLetter.textContent = "";
+  const t = setInterval(() => {
+    typedLetter.textContent += LETTER[i++] || "";
+    if (i > LETTER.length) {
+      clearInterval(t);
+      setTimeout(() => {
+        typedLetter.textContent += getTimeMessage();
+      }, 800);
+    }
+  }, 45);
 }
 
-// Matrix
+/* MATRIX */
 function startMatrix(){
-  const c=matrixCanvas,ctx=c.getContext("2d");
-  c.width=innerWidth;c.height=innerHeight;
-  const chars="TE AMO 💖",sz=16,cols=c.width/sz,d=Array(Math.floor(cols)).fill(1);
-  setInterval(()=>{
-    ctx.fillStyle="rgba(0,0,0,.05)";ctx.fillRect(0,0,c.width,c.height);
-    ctx.fillStyle="#ff69b4";ctx.font=sz+"px monospace";
-    d.forEach((y,i)=>{const t=chars[Math.random()*chars.length|0];
-      ctx.fillText(t,i*sz,y*sz);
-      d[i]=(y*sz>c.height&&Math.random()>.97)?0:y+1;
+  const c = matrixCanvas, ctx = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  const chars = "TE AMO 💖";
+  const size = 16;
+  const cols = c.width / size;
+  const drops = Array(Math.floor(cols)).fill(1);
+
+  setInterval(() => {
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,c.width,c.height);
+    ctx.fillStyle = "#ff69b4";
+    ctx.font = size + "px monospace";
+
+    drops.forEach((y,i) => {
+      const t = chars[Math.random()*chars.length|0];
+      ctx.fillText(t, i*size, y*size);
+      drops[i] = y*size > c.height && Math.random() > 0.97 ? 0 : y+1;
     });
-  },33);
+  }, 33);
 }
 
-// Fuegos artificiales
-function fireworks(){
-  const c=fxCanvas,ctx=c.getContext("2d");
-  c.width=innerWidth;c.height=innerHeight;
-  const parts=[];
-  for(let i=0;i<120;i++)parts.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-0.5)*6,vy:(Math.random()-0.8)*6,a:1});
-  const t=setInterval(()=>{
-    ctx.clearRect(0,0,c.width,c.height);
-    parts.forEach(p=>{
-      p.x+=p.vx;p.y+=p.vy;p.a-=.01;
-      ctx.fillStyle=`rgba(255,105,180,${p.a})`;
-      ctx.fillRect(p.x,p.y,3,3);
+/* EXPLOSIÓN DE FOTOS */
+const fx = fxCanvas;
+const fctx = fx.getContext("2d");
+fx.width = innerWidth; fx.height = innerHeight;
+
+window.onresize = () => {
+  fx.width = innerWidth;
+  fx.height = innerHeight;
+};
+
+const photos = ["ella1.jpg","ella2.jpg","ella3.jpg"].map(n => {
+  const img = new Image();
+  img.src = "assets/fotos/" + n;
+  return img;
+});
+
+let particles = [];
+
+function explode(x,y){
+  for(let i=0;i<16;i++){
+    particles.push({
+      img: photos[Math.random()*photos.length|0],
+      x,y,
+      vx:(Math.random()-0.5)*10,
+      vy:(Math.random()-0.5)*10,
+      size:40+Math.random()*30,
+      life:1
     });
-    if(parts.every(p=>p.a<=0))clearInterval(t);
-  },16);
+  }
 }
 
-// QR sin librerías (Google Charts)
-function buildQR(){
-  qrImg.src=`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(PAGE_URL)}`;
+function animate(){
+  fctx.clearRect(0,0,fx.width,fx.height);
+  particles.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    p.vy+=0.15; p.life-=0.02;
+    fctx.globalAlpha=Math.max(p.life,0);
+    fctx.drawImage(p.img,p.x,p.y,p.size,p.size);
+  });
+  fctx.globalAlpha=1;
+  particles=particles.filter(p=>p.life>0);
+  requestAnimationFrame(animate);
 }
+animate();
+
+window.addEventListener("click",e=>explode(e.clientX,e.clientY));
+window.addEventListener("touchstart",e=>{
+  const t=e.touches[0];
+  explode(t.clientX,t.clientY);
+});
