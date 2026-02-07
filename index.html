@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matrix Love · Nivel Final 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="bgMusic" src="assets/musica/love.mp3" loop></audio>
+<button id="musicBtn">🔊</button>
+
+<!-- INTRO -->
+<div id="introScreen">
+  <div id="typing"></div>
+  <div id="riddleSection">
+    <p>🔐 Resuelve el acertijo:</p>
+    <p>“Me puedes ver sin estar presente, te toco el alma y no soy gente. ¿Qué soy?”</p>
+    <input id="riddleInput" placeholder="Respuesta">
+    <button id="sendRiddle">ENVIAR</button>
+    <div id="errorMsg"></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="mainContent">
+  <button id="secretButton">💌 Carta Secreta</button>
+
+  <div id="riddleModal" class="modal">
+    <div class="letter-box">
+      <p>“No soy papel, pero te escribo…”</p>
+      <input id="letterAnswer" placeholder="Respuesta">
+      <button id="unlockLetter">Abrir</button>
+      <div id="riddleError"></div>
+    </div>
+  </div>
+
+  <div id="countdownModal" class="modal">
+    <div class="letter-box">
+      <h2 id="countdown">3</h2>
+      <p>Prepárate…</p>
+    </div>
+  </div>
+
+  <div id="letterModal" class="modal">
+    <div class="letter-box">
+      <h2 id="titleName"></h2>
+      <p id="typedLetter"></p>
+      <button id="closeLetter">Cerrar 💋</button>
+    </div>
+  </div>
+
+  <img src="assets/gatos/gatito1.gif" class="cat left">
+  <img src="assets/gatos/gatito2.gif" class="cat right">
+
+  <canvas id="matrixCanvas"></canvas>
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- QR para compartir -->
+  <div id="qrBox">
+    <img id="qrImg" alt="QR">
+    <p>Escanéame 💖</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

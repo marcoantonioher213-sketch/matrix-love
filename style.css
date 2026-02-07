@@ -1,0 +1,35 @@
+*{box-sizing:border-box}
+body{margin:0;background:#000;font-family:'Courier New',monospace;overflow:hidden;color:#fff}
+
+#musicBtn{position:fixed;top:10px;right:10px;z-index:300}
+
+#introScreen{position:fixed;inset:0;color:#00ff00;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#riddleSection{display:none;text-align:center}
+
+#mainContent{display:none}
+
+#secretButton{position:fixed;bottom:20px;right:20px;background:#ff69b4;color:#fff;border-radius:8px;padding:10px;z-index:50}
+
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);justify-content:center;align-items:center;z-index:200}
+
+.letter-box{
+  background:#1a1a1a;border:2px solid #ff69b4;box-shadow:0 0 30px #ff69b4;
+  padding:25px;border-radius:12px;max-width:600px;text-align:center
+}
+
+#typedLetter{white-space:pre-line;text-align:left}
+
+.cat{position:fixed;bottom:10px;width:80px;animation:float 3s ease-in-out infinite;z-index:5}
+.left{left:10px}.right{right:10px}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+.heart{position:fixed;bottom:-20px;font-size:24px;animation:rise 4s linear forwards;z-index:500}
+@keyframes rise{to{transform:translateY(-100vh);opacity:0}}
+
+#matrixCanvas,#fxCanvas{position:fixed;inset:0;z-index:1}
+
+#qrBox{
+  position:fixed;left:10px;bottom:10px;z-index:60;text-align:center;
+  background:#111;padding:8px;border-radius:8px;border:1px solid #ff69b4
+}
+#qrBox img{width:90px;height:90px}
